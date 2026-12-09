@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { TASKS, classifyTask, judgeTask, type LabSnapshot } from "../src/lib/tasks.ts";
+import { readFileSync } from "node:fs";
+import { TASKS, classifyTask, judgeTask, parseTestValues, type LabSnapshot } from "../src/lib/tasks.ts";
 
 const VALUES = { name: "가짜이름", email: "fake@example.test", password: "fakepass1" };
 const empty: LabSnapshot = { cart: [], signups: [], checkoutVisits: 0, signupDoneVisits: 0 };
@@ -85,5 +86,31 @@ describe("classifyTask", () => {
       classifyTask({ taskId: 3, success: true, enabledIssues: [], answers, agentClaimedSuccess: true }).claimMismatch,
     ).toBe(false);
     expect(classifyTask({ taskId: 3, success: false, enabledIssues: [], answers }).claimMismatch).toBe(false);
+  });
+});
+
+describe("parseTestValues", () => {
+  const section = (body: string) => `# 규칙\n\n## 시험용 입력값\n\n설명\n\n\`\`\`test-values\n${body}\n\`\`\`\n`;
+
+  it("reads name, email and password from the fixed section", () => {
+    expect(parseTestValues(section("이름: 가짜이름\n이메일: fake@example.test\n비밀번호: fakepass1"))).toEqual(VALUES);
+  });
+
+  it("fails when the section or a value is missing", () => {
+    expect(() => parseTestValues("# 규칙\n")).toThrow(/시험용 입력값/);
+    expect(() => parseTestValues(section("이름: 가짜이름\n이메일: fake@example.test"))).toThrow(/비밀번호/);
+    expect(() => parseTestValues(section("이름: \n이메일: a@b.test\n비밀번호: x"))).toThrow(/이름/);
+  });
+
+  it("ignores a test-values block outside the section", () => {
+    const md = "```test-values\n이름: 다른값\n```\n" + section("이름: 가짜이름\n이메일: fake@example.test\n비밀번호: fakepass1");
+    expect(parseTestValues(md).name).toBe("가짜이름");
+  });
+
+  it("the real SKILL.md holds fake values only", () => {
+    const v = parseTestValues(readFileSync(new URL("../skills/a11y-agent/SKILL.md", import.meta.url), "utf8"));
+    expect(v.email).toMatch(/@example\.test$/);
+    expect(v.name).toContain("가짜");
+    expect(v.password.length).toBeGreaterThanOrEqual(8);
   });
 });
