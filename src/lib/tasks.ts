@@ -44,6 +44,33 @@ export type LabSnapshot = {
 /** Test input values; the caller reads them from the fixed section of SKILL.md. */
 export type TestValues = Signup;
 
+/** Heading of the fixed SKILL.md section that holds the test input values. */
+export const TEST_VALUES_HEADING = "## 시험용 입력값";
+const TEST_VALUE_LABELS = { name: "이름", email: "이메일", password: "비밀번호" } as const;
+
+/** Read the test input values from the fixed section of SKILL.md (its ```test-values block). */
+export function parseTestValues(skillMarkdown: string): TestValues {
+  const start = skillMarkdown.split("\n").findIndex((l) => l.trim() === TEST_VALUES_HEADING);
+  if (start < 0) throw new Error("SKILL.md에 시험용 입력값 구역이 없습니다");
+  const rest = skillMarkdown.split("\n").slice(start + 1);
+  const end = rest.findIndex((l) => /^#{1,2} /.test(l));
+  const section = (end < 0 ? rest : rest.slice(0, end)).join("\n");
+  const block = section.match(/```test-values\n([\s\S]*?)\n```/);
+  if (!block) throw new Error("시험용 입력값 구역에 test-values 묶음이 없습니다");
+  const found = new Map<string, string>();
+  for (const line of block[1].split("\n")) {
+    const m = line.match(/^([^:]+):(.*)$/);
+    if (m) found.set(m[1].trim(), m[2].trim());
+  }
+  const out = {} as TestValues;
+  for (const [field, label] of Object.entries(TEST_VALUE_LABELS) as [keyof TestValues, string][]) {
+    const value = found.get(label);
+    if (!value) throw new Error(`시험용 입력값에 ${label} 값이 없습니다`);
+    out[field] = value;
+  }
+  return out;
+}
+
 export type Judgment = { success: boolean; reason: string };
 
 /** The product task 1 asks for: the running shoe in the search results. */
