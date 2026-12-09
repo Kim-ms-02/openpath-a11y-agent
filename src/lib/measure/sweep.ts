@@ -60,6 +60,8 @@ export function computeSignals(input: {
   dialogSelector?: string | null;
   unfocusedStyles: Record<string, StyleSnapshot>;
   focusedStyles: Record<string, StyleSnapshot>;
+  /** Changed-pixel ratio around elements whose style did not change on focus. */
+  pixelDiffRatios?: Record<string, number>;
 }): PageSignals {
   const seen = new Set<string>();
   const focusVisible: PageSignals["focusVisible"] = [];
@@ -69,7 +71,8 @@ export function computeSignals(input: {
     const before = input.unfocusedStyles[step.selector];
     const after = input.focusedStyles[step.selector];
     if (!before || !after) continue;
-    focusVisible.push({ selector: step.selector, ...focusVisibleSignal({ before, after }) });
+    const pixelDiffRatio = input.pixelDiffRatios?.[step.selector];
+    focusVisible.push({ selector: step.selector, ...focusVisibleSignal({ before, after, pixelDiffRatio }) });
   }
   return {
     trapSuspected: trapSuspected(input.sweep),

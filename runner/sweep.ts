@@ -1,10 +1,14 @@
 // Runs the one-round sweep in the browser (agent.md "한 바퀴 점검"). Not counted as agent input.
 import type { Page } from "playwright";
 import { computeSignals, recordPress, startSweep, type PageSignals } from "../src/lib/measure/sweep.ts";
-import type { StyleSnapshot, Sweep } from "../src/lib/measure/signals.ts";
+import { focusVisibleSignal, type Rect, type StyleSnapshot, type Sweep } from "../src/lib/measure/signals.ts";
 import { focusStyle, pressKey, readFocus, waitForSettle } from "./browser.ts";
 import type { Candidate } from "./elementRegistry.ts";
+import { changedPixelRatio } from "./pixelDiff.ts";
 import { focusedSelector, scanPage } from "./scan.ts";
+
+/** Area around an element compared for the focus-visible screenshot check (CSS px). */
+export const SHOT_PADDING = 16;
 
 export type SweepStepDetail = { selector: string; role: string | null; name: string | null };
 
@@ -15,6 +19,8 @@ export type SweepResult = {
   details: SweepStepDetail[];
   unfocusedStyles: Record<string, StyleSnapshot>;
   focusedStyles: Record<string, StyleSnapshot>;
+  /** Only for elements whose style did not change on focus. */
+  pixelDiffRatios: Record<string, number>;
   signals: PageSignals;
 };
 
@@ -70,6 +76,22 @@ async function unfocusedStylesOf(page: Page, selectors: string[]): Promise<Recor
   }, selectors);
 }
 
+async function shotAround(page: Page, rect: Rect): Promise<Buffer> {
+  const size = await page.evaluate(() => ({
+    w: document.documentElement.scrollWidth,
+    h: document.documentElement.scrollHeight,
+  }));
+  const x = Math.max(0, Math.floor(rect.x - SHOT_PADDING));
+  const y = Math.max(0, Math.floor(rect.y - SHOT_PADDING));
+  const clip = {
+    x,
+    y,
+    width: Math.min(size.w - x, Math.ceil(rect.width + SHOT_PADDING * 2)),
+    height: Math.min(size.h - y, Math.ceil(rect.height + SHOT_PADDING * 2)),
+  };
+  return page.screenshot({ clip, fullPage: true, caret: "hide", animations: "disabled" });
+}
+
 export async function runSweep(page: Page): Promise<SweepResult> {
   await waitForSettle(page);
   const url = page.url();
@@ -86,6 +108,7 @@ export async function runSweep(page: Page): Promise<SweepResult> {
 
   let state = startSweep(url, dialogSelector !== null, startSelector);
   const focusedStyles: Record<string, StyleSnapshot> = {};
+  const focusedShots = new Map<string, { rect: Rect; shot: Buffer }>();
   const details: SweepStepDetail[] = [];
   while (!state.done) {
     await pressKey(page, "Tab");
@@ -99,7 +122,22 @@ export async function runSweep(page: Page): Promise<SweepResult> {
       if (!focusedStyles[selector]) {
         const s = await focusStyle(page);
         if (s) focusedStyles[selector] = s;
+        const before = unfocusedStyles[selector];
+        // No visible style change: keep a screenshot of the focused area to compare later.
+        if (s && before && f.rect && focusVisibleSignal({ before, after: s }).result === "needs_screenshot") {
+          focusedShots.set(selector, { rect: f.rect, shot: await shotAround(page, f.rect) });
+        }
       }
+    }
+  }
+
+  // Same areas with nothing focused.
+  const pixelDiffRatios: Record<string, number> = {};
+  if (focusedShots.size > 0) {
+    await moveToPageStart(page);
+    await waitForSettle(page);
+    for (const [selector, { rect, shot }] of focusedShots) {
+      pixelDiffRatios[selector] = await changedPixelRatio(page, await shotAround(page, rect), shot);
     }
   }
 
@@ -107,6 +145,13 @@ export async function runSweep(page: Page): Promise<SweepResult> {
   if (dialogSelector) await focusFirstIn(page, dialogSelector);
   else await moveToPageStart(page);
 
-  const signals = computeSignals({ sweep: state.sweep, candidates, dialogSelector, unfocusedStyles, focusedStyles });
-  return { sweep: state.sweep, dialogSelector, candidates, details, unfocusedStyles, focusedStyles, signals };
+  const signals = computeSignals({
+    sweep: state.sweep,
+    candidates,
+    dialogSelector,
+    unfocusedStyles,
+    focusedStyles,
+    pixelDiffRatios,
+  });
+  return { sweep: state.sweep, dialogSelector, candidates, details, unfocusedStyles, focusedStyles, pixelDiffRatios, signals };
 }
