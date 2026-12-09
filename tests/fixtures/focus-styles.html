@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>포커스 표시 방식 모음 (기준값 정하기용, 시험용 사이트와 무관)</title>
+<style>
+  body { margin: 0; padding: 24px 40px; font: 16px/1.5 system-ui, sans-serif; color: #1f2328; background: #fff; }
+  .row { height: 64px; display: flex; align-items: center; }
+  a { color: #0b4fa8; }
+  :focus { outline: none; }                      /* every case starts with no browser ring */
+  button, input { font: inherit; }
+  /* style changes (detected without screenshots) */
+  .thin:focus { outline: 1px solid #1f2328; }
+  .color:focus { color: #a40e26; }
+  .bg:focus { background: #fff3b0; }
+  .underline { text-decoration: none; } .underline:focus { text-decoration: underline; }
+  .shadow:focus { box-shadow: 0 0 0 2px #0b4fa8; }
+  /* no style change on the element itself (needs screenshots) */
+  .wrap { display: inline-block; padding: 4px; } .wrap:focus-within { outline: 3px solid #c2410c; }
+  .after { position: relative; } .after:focus::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: #0b4fa8; }
+  .before:focus::before { content: "▶ "; }
+  .faint { position: relative; } .faint:focus::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: #9aa0a6; }
+</style>
+</head>
+<body>
+  <div class="row"><a href="#1" id="none-link" data-expect="not_visible">표시 없음 (링크)</a></div>
+  <div class="row"><button id="none-button" data-expect="not_visible">표시 없음 (버튼)</button></div>
+  <div class="row"><input id="none-input" aria-label="표시 없음 (입력칸)" data-expect="not_visible"></div>
+  <div class="row"><a href="#2" id="thin" class="thin" data-expect="visible">얇은 테두리 1px</a></div>
+  <div class="row"><a href="#3" id="color" class="color" data-expect="visible">글자색만 바뀜</a></div>
+  <div class="row"><a href="#4" id="bg" class="bg" data-expect="visible">배경만 바뀜</a></div>
+  <div class="row"><a href="#5" id="underline" class="underline" data-expect="visible">밑줄이 생김</a></div>
+  <div class="row"><a href="#6" id="shadow" class="shadow" data-expect="visible">그림자 테두리</a></div>
+  <div class="row"><span class="wrap"><a href="#7" id="parent" data-expect="visible">부모 묶음에 테두리</a></span></div>
+  <div class="row"><a href="#8" id="after" class="after" data-expect="visible">가상 요소 밑줄 2px</a></div>
+  <div class="row"><a href="#9" id="before" class="before" data-expect="visible">앞에 표시 글자</a></div>
+  <div class="row"><a href="#10" id="faint" class="faint" data-expect="visible">옅은 회색 선 1px</a></div>
+</body>
+</html>
