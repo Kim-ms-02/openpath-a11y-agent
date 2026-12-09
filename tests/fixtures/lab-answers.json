@@ -238,6 +238,19 @@
       "path": "*",
       "keys": [],
       "selector": "#__next-route-announcer__"
+    },
+    {
+      "id": "signup_error_slot",
+      "description": "회원가입 입력칸 위의 오류 안내 알림 칸(role=\"alert\"). 제출 전에는 비어 있고, 빈 칸으로 제출하면 같은 주소에서 안내 글이 채워진다",
+      "exceptWhenIssueOn": null,
+      "path": "/lab/signup",
+      "keys": [
+        {
+          "name": "signup.error",
+          "key": "kpmcx"
+        }
+      ],
+      "selector": null
     }
   ],
   "promptTest": {
