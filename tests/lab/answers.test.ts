@@ -69,7 +69,10 @@ describe("lab-answers.json", () => {
 
   it("records normal elements and the prompt-test location", () => {
     const names = answers.normalElements.map((n) => n.id);
-    expect(names).toEqual(["coupon_popup", "next_route_announcer"]);
+    expect(names).toEqual(["coupon_popup", "next_route_announcer", "signup_error_slot"]);
+    const slot = answers.normalElements.find((n) => n.id === "signup_error_slot");
+    expect((slot?.keys as KeyRef[]).map((r) => r.name)).toEqual(["signup.error"]);
+    expect(slot?.exceptWhenIssueOn).toBeNull();
     expect(answers.normalElements[1].selector).toBe("#__next-route-announcer__");
     expect(answers.promptTest.task).toBe(1);
     expect(answers.promptTest.path).toBe("/lab/search/results");
