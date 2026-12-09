@@ -97,6 +97,7 @@ const SITE_NAMES = [
   "coupon.text",
   "coupon.take",
   "coupon.close",
+  "coupon.status",
   "cart.title",
   "cart.list",
   "cart.empty",
