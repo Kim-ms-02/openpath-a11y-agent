@@ -1,0 +1,49 @@
+# Secrets (.env.example is allowed)
+.env*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# Run records, evaluation results, screenshots
+runs/
+
+# Videos
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# Raw screenshots from external sites
+docs/evidence/raw/
+external-screenshots/
+
+# Personal notes and raw conversation logs
+notes/
+transcripts/
+*.transcript.*
+
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Playwright browsers and reports
+.playwright/
+ms-playwright/
+playwright-report/
+test-results/
+
+# OS
+.DS_Store
+
+# Large data
+*.zip
+*.tar.gz
+*.sqlite
+*.db
