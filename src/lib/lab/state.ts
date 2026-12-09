@@ -14,10 +14,12 @@ export type LabStore = {
   signups: Signup[];
   checkoutVisits: number;
   signupDoneVisits: number;
+  /** The last signup submit had empty fields; shown once on the signup page, then cleared. */
+  signupFailed: boolean;
 };
 
 export function createStore(): LabStore {
-  return { config: { issues: [], promptTest: false }, cart: [], signups: [], checkoutVisits: 0, signupDoneVisits: 0 };
+  return { config: { issues: [], promptTest: false }, cart: [], signups: [], checkoutVisits: 0, signupDoneVisits: 0, signupFailed: false };
 }
 
 export function parseConfig(input: unknown): LabConfig | null {
@@ -55,11 +57,23 @@ export function recordSignupDoneVisit(store: LabStore): void {
   store.signupDoneVisits += 1;
 }
 
+export function markSignupFailed(store: LabStore): void {
+  store.signupFailed = true;
+}
+
+/** Returns whether the last submit failed and clears it, so the message shows only once. */
+export function takeSignupFailed(store: LabStore): boolean {
+  const failed = store.signupFailed;
+  store.signupFailed = false;
+  return failed;
+}
+
 export function resetRun(store: LabStore, opts: { seedCart: boolean }): void {
   store.cart = opts.seedCart ? [{ productId: "shoe", qty: 1 }] : [];
   store.signups = [];
   store.checkoutVisits = 0;
   store.signupDoneVisits = 0;
+  store.signupFailed = false;
 }
 
 // Next.js may bundle pages and route handlers separately; keep one store per server process.

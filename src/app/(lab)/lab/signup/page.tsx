@@ -1,25 +1,20 @@
 import { dk } from "@/lib/lab/catalog";
-import { getStore, isIssueOn } from "@/lib/lab/state";
+import { getStore, isIssueOn, takeSignupFailed } from "@/lib/lab/state";
 
 export const metadata = { title: "회원가입" };
 
-export default async function LabSignupPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string }>;
-}) {
-  const { error } = await searchParams;
-  const hasError = error !== undefined;
+export default function LabSignupPage() {
+  const store = getStore();
+  const hasError = takeSignupFailed(store);
   // issue 8: one CSS rule on the group reverses the visual order; DOM and Tab order stay the same
-  const groupClass = isIssueOn(getStore(), 8) ? "lab-fieldset lab-fieldset-reversed" : "lab-fieldset";
+  const groupClass = isIssueOn(store, 8) ? "lab-fieldset lab-fieldset-reversed" : "lab-fieldset";
   return (
     <>
       <h1 {...dk("signup.title")}>회원가입</h1>
-      {hasError && (
-        <p id="lab-signup-error" className="lab-error" role="alert" {...dk("signup.error")}>
-          이름, 이메일, 비밀번호를 모두 입력해 주세요.
-        </p>
-      )}
+      {/* Always present (empty until a failed submit) so nothing is inserted before the fields. */}
+      <p id="lab-signup-error" className="lab-error" role="alert" {...dk("signup.error")}>
+        {hasError ? "이름, 이메일, 비밀번호를 모두 입력해 주세요." : ""}
+      </p>
       <form method="post" action="/lab/signup/submit" noValidate {...dk("signup.form")}>
         <fieldset className={groupClass} {...dk("signup.group")}>
           <legend>가입 정보 (모두 필수)</legend>
