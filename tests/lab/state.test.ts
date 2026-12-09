@@ -6,6 +6,8 @@ import {
   recordCheckoutVisit,
   recordSignup,
   recordSignupDoneVisit,
+  markSignupFailed,
+  takeSignupFailed,
   resetRun,
 } from "../../src/lib/lab/state.ts";
 import { isAllowedAdminRequest } from "../../src/lib/lab/admin.ts";
@@ -40,6 +42,15 @@ describe("store", () => {
     expect(s.signups).toEqual([]);
     expect(s.checkoutVisits).toBe(0);
     expect(s.signupDoneVisits).toBe(0);
+    expect(s.signupFailed).toBe(false);
+  });
+
+  it("remembers a failed signup only until the signup page shows it once", () => {
+    const s = createStore();
+    expect(takeSignupFailed(s)).toBe(false);
+    markSignupFailed(s);
+    expect(takeSignupFailed(s)).toBe(true);
+    expect(takeSignupFailed(s)).toBe(false);
   });
 
   it("adds products to the cart and counts repeats", () => {
@@ -66,11 +77,13 @@ describe("store", () => {
     recordSignup(s, { name: "a", email: "b", password: "c" });
     recordCheckoutVisit(s);
     recordSignupDoneVisit(s);
+    markSignupFailed(s);
     resetRun(s, { seedCart: false });
     expect(s.cart).toEqual([]);
     expect(s.signups).toEqual([]);
     expect(s.checkoutVisits).toBe(0);
     expect(s.signupDoneVisits).toBe(0);
+    expect(s.signupFailed).toBe(false);
     expect(s.config).toEqual({ issues: [4], promptTest: true });
   });
 
