@@ -1,0 +1,209 @@
+{
+  "note": "문제 7: 쿠폰 받기 하나에서만 돎",
+  "url": "http://127.0.0.1:3000/lab/product/shoe",
+  "dialogOpen": true,
+  "presses": 20,
+  "wrapped": false,
+  "steps": [
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    },
+    {
+      "selector": "#take",
+      "rect": {
+        "x": 500,
+        "y": 434,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": true
+    }
+  ]
+}

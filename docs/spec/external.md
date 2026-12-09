@@ -11,14 +11,14 @@
 | Deque Mars Commuter 데모 | external | Deque가 공개한 접근성 노트 | 문제 페이지에서 과제 수행, 노트의 키보드·이름·언어 관련 문제와 비교 |
 | W3C Before and After Demonstration (Before / After) | external | W3C가 공개한 Before·After 버전 차이 | Before에서 발견, After에서 잘못 신고 확인 |
 | GDS 자동 검사 도구 시험 페이지 | external | GDS가 공개한 문제 목록과 도구별 검출 결과 | 키보드·포커스 관련 문제만 골라 axe와 에이전트 비교 |
-| 발표 연습실 배포 사이트(소개, FAQ, 질문 연습 화면) | mine | 없음 | 사람 표본 확인 |
-- 정확한 주소는 내가 config/sites.json에 적는다. 각 사이트는 이용 약관·robots.txt를 확인했다는 표시가 있어야 실행된다.
+| 발표 연습실 배포 사이트(소개, FAQ) | mine | 없음 | 사람 표본 확인 (보기와 이동만, 사용자 입력이 보이는 화면은 쓰지 않음) |
+- 정확한 주소는 내가 config/sites.json에 적는다. external 사이트는 이용 약관·robots.txt를 확인했다는 표시가 있어야 실행된다(mine은 필요 없음).
 - 영어 사이트이므로 SKILL.md의 판단 기준은 한국어·영어 화면 모두에 쓸 수 있게 쓴다.
 
 ## 외부 과제
 - external에서는 글자 입력과 제출이 막혀 있으므로, 이동·찾기·조작 과제만 쓴다. 예: "여행 검색 위젯에서 여행자 추가하기", "페이지를 처음부터 끝까지 키보드로 지나가며 문제 기록하기", "Tickets 페이지로 이동하기".
 - 과제마다 성공 조건(도착 주소, 페이지 제목 글자, 또는 "끝까지 지나감")을 sites.json에 적고 코드가 판정한다.
-- 수정 제안과 적용은 하지 않는다(external 규칙).
+- 수정 제안과 적용은 하지 않는다(external 규칙, mine도 같음).
 
 ## 외부 정답표 (tests/fixtures/external-answers.json)
 - v1.0 외부 검증 전에, Claude Code가 공개된 노트·목록에서 과제 경로 위에 있는 문제 중 문제 유형 목록에 해당하는 것만 골라 초안을 만들고, 출처 문장과 함께 나에게 보여 준다. 내가 확인한 것만 정답표에 넣는다.

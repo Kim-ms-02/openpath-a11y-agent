@@ -1,0 +1,89 @@
+{
+  "note": "문제 8: Tab 순서는 이름→이메일→비밀번호인데 화면에서는 아래→위",
+  "url": "http://127.0.0.1:3000/lab/signup",
+  "dialogOpen": false,
+  "presses": 9,
+  "wrapped": true,
+  "steps": [
+    {
+      "selector": "#logo",
+      "rect": {
+        "x": 19,
+        "y": 36,
+        "width": 101,
+        "height": 40
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#search",
+      "rect": {
+        "x": 138,
+        "y": 44,
+        "width": 61,
+        "height": 24
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#signup",
+      "rect": {
+        "x": 222,
+        "y": 44,
+        "width": 56,
+        "height": 24
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#cart",
+      "rect": {
+        "x": 1220,
+        "y": 44,
+        "width": 40,
+        "height": 24
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#name",
+      "rect": {
+        "x": 217,
+        "y": 427,
+        "width": 320,
+        "height": 41
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#email",
+      "rect": {
+        "x": 217,
+        "y": 345,
+        "width": 320,
+        "height": 41
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#password",
+      "rect": {
+        "x": 217,
+        "y": 263,
+        "width": 320,
+        "height": 41
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#submit",
+      "rect": {
+        "x": 200,
+        "y": 500,
+        "width": 100,
+        "height": 44
+      },
+      "inDialog": false
+    }
+  ]
+}

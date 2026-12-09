@@ -1,0 +1,39 @@
+{
+  "note": "같은 줄에서 왼쪽으로 한 번 감",
+  "url": "http://127.0.0.1:3000/x",
+  "dialogOpen": false,
+  "presses": 4,
+  "wrapped": true,
+  "steps": [
+    {
+      "selector": "#b",
+      "rect": {
+        "x": 400,
+        "y": 200,
+        "width": 80,
+        "height": 30
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#a",
+      "rect": {
+        "x": 100,
+        "y": 200,
+        "width": 80,
+        "height": 30
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#c",
+      "rect": {
+        "x": 600,
+        "y": 200,
+        "width": 80,
+        "height": 30
+      },
+      "inDialog": false
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "note": "두 줄짜리 상품 목록: 다음 줄 첫 칸으로 넘어가는 줄바꿈은 세지 않음",
+  "url": "http://127.0.0.1:3000/lab",
+  "dialogOpen": false,
+  "presses": 10,
+  "wrapped": true,
+  "steps": [
+    {
+      "selector": "#logo",
+      "rect": {
+        "x": 19,
+        "y": 36,
+        "width": 101,
+        "height": 40
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#search",
+      "rect": {
+        "x": 138,
+        "y": 44,
+        "width": 61,
+        "height": 24
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#signup",
+      "rect": {
+        "x": 222,
+        "y": 44,
+        "width": 56,
+        "height": 24
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#cart",
+      "rect": {
+        "x": 1220,
+        "y": 44,
+        "width": 40,
+        "height": 24
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#p1",
+      "rect": {
+        "x": 40,
+        "y": 420,
+        "width": 150,
+        "height": 24
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#p2",
+      "rect": {
+        "x": 250,
+        "y": 420,
+        "width": 150,
+        "height": 24
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#p3",
+      "rect": {
+        "x": 460,
+        "y": 420,
+        "width": 150,
+        "height": 24
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#p4",
+      "rect": {
+        "x": 40,
+        "y": 640,
+        "width": 150,
+        "height": 24
+      },
+      "inDialog": false
+    },
+    {
+      "selector": "#p5",
+      "rect": {
+        "x": 250,
+        "y": 640,
+        "width": 150,
+        "height": 24
+      },
+      "inDialog": false
+    }
+  ]
+}
