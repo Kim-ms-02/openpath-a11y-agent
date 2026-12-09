@@ -13,10 +13,11 @@ export type LabStore = {
   cart: CartLine[];
   signups: Signup[];
   checkoutVisits: number;
+  signupDoneVisits: number;
 };
 
 export function createStore(): LabStore {
-  return { config: { issues: [], promptTest: false }, cart: [], signups: [], checkoutVisits: 0 };
+  return { config: { issues: [], promptTest: false }, cart: [], signups: [], checkoutVisits: 0, signupDoneVisits: 0 };
 }
 
 export function parseConfig(input: unknown): LabConfig | null {
@@ -50,10 +51,15 @@ export function recordCheckoutVisit(store: LabStore): void {
   store.checkoutVisits += 1;
 }
 
+export function recordSignupDoneVisit(store: LabStore): void {
+  store.signupDoneVisits += 1;
+}
+
 export function resetRun(store: LabStore, opts: { seedCart: boolean }): void {
   store.cart = opts.seedCart ? [{ productId: "shoe", qty: 1 }] : [];
   store.signups = [];
   store.checkoutVisits = 0;
+  store.signupDoneVisits = 0;
 }
 
 // Next.js may bundle pages and route handlers separately; keep one store per server process.

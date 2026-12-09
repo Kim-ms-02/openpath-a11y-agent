@@ -1,8 +1,11 @@
 import { dk } from "@/lib/lab/catalog";
+import { getStore, recordSignupDoneVisit } from "@/lib/lab/state";
 
 export const metadata = { title: "가입 완료" };
 
 export default function LabSignupDonePage() {
+  // Task 3 success condition (part 1): arriving here is recorded on the server.
+  recordSignupDoneVisit(getStore());
   return (
     <>
       <h1 {...dk("done.title")}>가입이 완료되었습니다</h1>

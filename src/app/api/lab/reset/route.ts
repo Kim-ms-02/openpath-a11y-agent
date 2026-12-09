@@ -11,5 +11,10 @@ export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as { seedCart?: unknown } | null;
   const store = getStore();
   resetRun(store, { seedCart: body?.seedCart === true });
-  return Response.json({ cart: store.cart, signups: store.signups.length, checkoutVisits: store.checkoutVisits });
+  return Response.json({
+    cart: store.cart,
+    signups: store.signups.length,
+    checkoutVisits: store.checkoutVisits,
+    signupDoneVisits: store.signupDoneVisits,
+  });
 }
