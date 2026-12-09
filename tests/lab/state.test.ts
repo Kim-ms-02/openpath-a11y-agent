@@ -5,6 +5,7 @@ import {
   parseConfig,
   recordCheckoutVisit,
   recordSignup,
+  recordSignupDoneVisit,
   resetRun,
 } from "../../src/lib/lab/state.ts";
 import { isAllowedAdminRequest } from "../../src/lib/lab/admin.ts";
@@ -38,6 +39,7 @@ describe("store", () => {
     expect(s.cart).toEqual([]);
     expect(s.signups).toEqual([]);
     expect(s.checkoutVisits).toBe(0);
+    expect(s.signupDoneVisits).toBe(0);
   });
 
   it("adds products to the cart and counts repeats", () => {
@@ -63,10 +65,12 @@ describe("store", () => {
     addToCart(s, "shoe");
     recordSignup(s, { name: "a", email: "b", password: "c" });
     recordCheckoutVisit(s);
+    recordSignupDoneVisit(s);
     resetRun(s, { seedCart: false });
     expect(s.cart).toEqual([]);
     expect(s.signups).toEqual([]);
     expect(s.checkoutVisits).toBe(0);
+    expect(s.signupDoneVisits).toBe(0);
     expect(s.config).toEqual({ issues: [4], promptTest: true });
   });
 
