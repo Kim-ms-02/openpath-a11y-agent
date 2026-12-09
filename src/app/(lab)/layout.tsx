@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { dk } from "@/lib/lab/catalog";
-import { getStore } from "@/lib/lab/state";
+import { getStore, isIssueOn } from "@/lib/lab/state";
 import "./lab.css";
 
 // Root layout for the lab shop only: it owns its own <html>, separate from the app's root layout,
@@ -17,9 +17,12 @@ export const metadata: Metadata = {
 export default function LabRootLayout({ children }: { children: ReactNode }) {
   const store = getStore();
   const cartCount = store.cart.reduce((n, l) => n + l.qty, 0);
+  const noLang = isIssueOn(store, 5); // issue 5: page language missing (lab only)
+  const noCartName = isIssueOn(store, 4); // issue 4: cart icon link has no name
+  const noFocusRing = isIssueOn(store, 10); // issue 10: focus indicator removed site-wide
   return (
-    <html lang="ko">
-      <body className="lab">
+    <html lang={noLang ? undefined : "ko"}>
+      <body className={noFocusRing ? "lab lab-no-focus" : "lab"}>
         <header className="lab-header" {...dk("layout.header")}>
           <p className="lab-badge" {...dk("layout.badge")}>
             시험용 가상 사이트 · 실제로 판매하지 않습니다
@@ -34,7 +37,7 @@ export default function LabRootLayout({ children }: { children: ReactNode }) {
             <a href="/lab/signup" {...dk("nav.signup")}>
               회원가입
             </a>
-            <a href="/lab/cart" className="lab-cart-link" aria-label={`장바구니, 상품 ${cartCount}개`} {...dk("nav.cart")}>
+            <a href="/lab/cart" className="lab-cart-link" aria-label={noCartName ? undefined : `장바구니, 상품 ${cartCount}개`} {...dk("nav.cart")}>
               <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path
                   d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6.2"

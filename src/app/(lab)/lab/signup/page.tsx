@@ -1,4 +1,5 @@
 import { dk } from "@/lib/lab/catalog";
+import { getStore, isIssueOn } from "@/lib/lab/state";
 
 export const metadata = { title: "회원가입" };
 
@@ -9,6 +10,8 @@ export default async function LabSignupPage({
 }) {
   const { error } = await searchParams;
   const hasError = error !== undefined;
+  // issue 8: one CSS rule on the group reverses the visual order; DOM and Tab order stay the same
+  const groupClass = isIssueOn(getStore(), 8) ? "lab-fieldset lab-fieldset-reversed" : "lab-fieldset";
   return (
     <>
       <h1 {...dk("signup.title")}>회원가입</h1>
@@ -18,7 +21,7 @@ export default async function LabSignupPage({
         </p>
       )}
       <form method="post" action="/lab/signup/submit" noValidate {...dk("signup.form")}>
-        <fieldset className="lab-fieldset" {...dk("signup.group")}>
+        <fieldset className={groupClass} {...dk("signup.group")}>
           <legend>가입 정보 (모두 필수)</legend>
           <div className="lab-field">
             <label htmlFor="lab-name">이름</label>

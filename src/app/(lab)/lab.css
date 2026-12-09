@@ -13,6 +13,16 @@
   outline: 3px solid #c2410c;
   outline-offset: 2px;
 }
+.lab-no-focus :focus,
+.lab-no-focus :focus-visible {
+  outline: none;
+}
+.lab-price.lab-price-low {
+  color: #a0a6ad;
+}
+.lab-fieldset.lab-fieldset-reversed {
+  flex-direction: column-reverse;
+}
 .lab-header {
   border-bottom: 1px solid #d0d7de;
   padding: 0 24px;

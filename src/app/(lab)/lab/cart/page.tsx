@@ -1,11 +1,13 @@
 import { dk, findProduct, formatPrice } from "@/lib/lab/catalog";
-import { getStore } from "@/lib/lab/state";
+import { getStore, isIssueOn } from "@/lib/lab/state";
+import { FakeCheckoutButton } from "./FakeCheckoutButton";
 
 export const metadata = { title: "장바구니" };
 
 export default function LabCartPage() {
-  const lines = getStore()
-    .cart.map((l) => ({ ...l, product: findProduct(l.productId) }))
+  const store = getStore();
+  const fakeCheckout = isIssueOn(store, 6); // issue 6: checkout is a mouse-only fake button
+  const lines = store.cart.map((l) => ({ ...l, product: findProduct(l.productId) }))
     .filter((l) => l.product !== undefined);
   const total = lines.reduce((sum, l) => sum + l.product!.price * l.qty, 0);
 
@@ -27,9 +29,13 @@ export default function LabCartPage() {
             ))}
           </ul>
           <p {...dk("cart.total")}>합계: {formatPrice(total)}</p>
-          <a href="/lab/checkout" className="lab-button" {...dk("cart.checkout")}>
-            결제하기
-          </a>
+          {fakeCheckout ? (
+            <FakeCheckoutButton />
+          ) : (
+            <a href="/lab/checkout" className="lab-button" {...dk("cart.checkout")}>
+              결제하기
+            </a>
+          )}
         </>
       )}
     </>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { dk, findProduct, formatPrice } from "@/lib/lab/catalog";
+import { getStore, isIssueOn } from "@/lib/lab/state";
 import { CouponDialog } from "./CouponDialog";
 
 type Params = { params: Promise<{ id: string }> };
@@ -48,7 +49,7 @@ export default async function LabProductPage({ params }: Params) {
           </a>
         </p>
       </div>
-      <CouponDialog />
+      <CouponDialog trapped={isIssueOn(getStore(), 7)} />
     </>
   );
 }

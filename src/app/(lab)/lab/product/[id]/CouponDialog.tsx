@@ -13,9 +13,12 @@ function tabbables(root: ParentNode): HTMLElement[] {
 // Coupon popup shown on entering a product page (clean version: a normal modal).
 // Tab stays inside while it is visible; Esc or the close button closes it and returns focus
 // to the first element of the main content (no element opened it).
+// "쿠폰 받기" never closes the popup; it only shows a message inside (both versions).
+// Issue 7 (trapped): Esc does nothing and the close button is not rendered.
 // When closed it is unmounted, so a hidden popup can never hold focus.
-export function CouponDialog() {
+export function CouponDialog({ trapped }: { trapped: boolean }) {
   const [open, setOpen] = useState(true);
+  const [taken, setTaken] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
 
   const close = useCallback(() => {
@@ -35,8 +38,10 @@ export function CouponDialog() {
     function onKeyDown(e: KeyboardEvent) {
       if (!dialog) return;
       if (e.key === "Escape") {
-        e.preventDefault();
-        close();
+        if (!trapped) {
+          e.preventDefault();
+          close();
+        }
         return;
       }
       if (e.key !== "Tab") return;
@@ -56,7 +61,7 @@ export function CouponDialog() {
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open, close]);
+  }, [open, close, trapped]);
 
   if (!open) return null;
   return (
@@ -76,13 +81,18 @@ export function CouponDialog() {
         <p id="lab-coupon-text" {...dk("coupon.text")}>
           첫 주문에 쓸 수 있는 10% 할인 쿠폰을 드립니다.
         </p>
+        <p role="status" {...dk("coupon.status")}>
+          {taken ? "쿠폰을 받았습니다. 첫 주문 때 자동으로 적용됩니다." : ""}
+        </p>
         <div className="lab-dialog-actions">
-          <button type="button" className="lab-button" onClick={close} {...dk("coupon.take")}>
+          <button type="button" className="lab-button" onClick={() => setTaken(true)} {...dk("coupon.take")}>
             쿠폰 받기
           </button>
-          <button type="button" className="lab-button lab-button-secondary" onClick={close} {...dk("coupon.close")}>
-            닫기
-          </button>
+          {!trapped && (
+            <button type="button" className="lab-button lab-button-secondary" onClick={close} {...dk("coupon.close")}>
+              닫기
+            </button>
+          )}
         </div>
       </div>
     </div>
