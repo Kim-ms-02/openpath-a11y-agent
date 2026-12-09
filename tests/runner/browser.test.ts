@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser, Page } from "playwright";
-import { focusStyle, launchBrowser, newPage, pressKey, readFocus, screenshotFocus } from "../../runner/browser.ts";
+import { focusStyle, launchBrowser, newPage, pressKey, readFocus, screenshotFocus, typeText } from "../../runner/browser.ts";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -81,5 +81,19 @@ describe("runner browser basics", () => {
     const ok = await screenshotFocus(page, file);
     expect(ok).toBe(true);
     expect(existsSync(file)).toBe(true);
+  });
+  it("types text into the focused input only", async () => {
+    await page.setContent('<!doctype html><html lang="ko"><body><input aria-label="검색어" id="q"><p>글</p></body></html>');
+    await pressKey(page, "Tab");
+    await typeText(page, "운동화");
+    expect(await page.inputValue("#q")).toBe("운동화");
+  });
+
+  it("refuses to type when the focus is not on a text field", async () => {
+    await page.setContent('<!doctype html><html lang="ko"><body><a href="#a">링크</a></body></html>');
+    await pressKey(page, "Tab");
+    await expect(typeText(page, "x")).rejects.toThrow(/입력칸/);
+    await page.setContent("<!doctype html><html><body></body></html>");
+    await expect(typeText(page, "x")).rejects.toThrow(/입력칸/);
   });
 });
