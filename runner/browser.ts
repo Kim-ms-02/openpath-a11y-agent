@@ -57,6 +57,21 @@ export async function pressKey(page: Page, key: string): Promise<void> {
   await waitForSettle(page);
 }
 
+/** Type into the focused text field (agent.md type_text). Allowed values are checked by guard.ts (v0.2). */
+export async function typeText(page: Page, text: string): Promise<void> {
+  const editable = await page.evaluate(() => {
+    const el = document.activeElement as HTMLElement | null;
+    if (!el) return false;
+    if (el.isContentEditable || el.tagName === "TEXTAREA") return true;
+    if (el.tagName !== "INPUT") return false;
+    const type = (el as HTMLInputElement).type;
+    return ["text", "search", "email", "password", "tel", "url", "number"].includes(type);
+  });
+  if (!editable) throw new Error("포커스가 글자를 입력할 수 있는 입력칸에 있지 않습니다");
+  await page.keyboard.type(text);
+  await waitForSettle(page);
+}
+
 export type FocusInfo = {
   /** false when focus is on the page body or outside the page (e.g. the browser address bar). */
   inPage: boolean;
