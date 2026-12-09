@@ -48,7 +48,7 @@
   - src/lib/resolve.ts: 수정 후 해결 판정 (순수 함수)
   - src/lib/score.ts: 채점 규칙(발견, 직접 확인 수, 잘못 신고 세기) (순수 함수)
   - runner/: 실행기
-  - 시험용 사이트: 앱과 가장 바깥 틀을 따로 두는 폴더 (위치는 docs/spec/lab.md 기준으로 v0.1에서 정하고 알린다)
+  - src/app/(lab)/lab/: 시험용 사이트 (가장 바깥 틀은 src/app/(lab)/layout.tsx, 앱 화면은 src/app/(main)/layout.tsx로 따로 둔다. src/app/layout.tsx는 두지 않는다)
   - scripts/evaluate.ts: 세트 실행(start/status/table)과 합격 기준 결과 표
   - tests/, tests/fixtures/(가짜 포커스 기록, lab-answers.json 정답표)
   - docs/spec/: 설명서 4개 / docs/prompt-log.md: 버전별 작업 기록 / docs/evidence/: README용 근거
