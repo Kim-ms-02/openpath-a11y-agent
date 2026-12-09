@@ -142,3 +142,23 @@ export function contrastFromAxe(axe: AxeLike): string[] {
     .filter((v) => v.id === "color-contrast")
     .flatMap((v) => v.nodes.map((n) => n.target.map(String).join(" ")));
 }
+
+// --- 가짜 버튼 후보 (주 기준) ------------------------------------------------------------------
+
+const BUTTONISH_ROLES = new Set(["button", "link", "menuitem", "tab", "checkbox", "radio", "switch", "option", "treeitem"]);
+const NATIVE_CONTROLS = new Set(["button", "input", "select", "textarea", "summary"]);
+
+/**
+ * Elements that look pressable but are mouse-only: pointer cursor (outermost), no button/link role,
+ * and not reachable by Tab. Native controls are left out (unreachable only when disabled).
+ * An <a> without href has no link role, so it can be a candidate.
+ */
+export function fakeButtonsByCursor(
+  candidates: { selector: string; tag: string; kinds: string[]; role: string | null }[],
+): string[] {
+  return candidates
+    .filter((c) => c.kinds.includes("clickable") && !c.kinds.includes("tabbable"))
+    .filter((c) => !(c.role !== null && BUTTONISH_ROLES.has(c.role)))
+    .filter((c) => !NATIVE_CONTROLS.has(c.tag))
+    .map((c) => c.selector);
+}
