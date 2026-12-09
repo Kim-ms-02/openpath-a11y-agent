@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { MEASURE } from "../../src/lib/measure/config.ts";
 import {
   contrastFromAxe,
+  fakeButtonsByCursor,
   focusVisibleSignal,
   orderJumps,
   trapSuspected,
@@ -179,5 +180,31 @@ describe("contrastFromAxe (색 대비)", () => {
     };
     expect(contrastFromAxe(axe)).toEqual(["#p1", "#p2"]);
     expect(contrastFromAxe({ violations: [] })).toEqual([]);
+  });
+});
+
+describe("fakeButtonsByCursor (가짜 버튼 후보, 주 기준)", () => {
+  const c = (selector: string, tag: string, kinds: string[], role: string | null = null) => ({ selector, tag, kinds, role });
+
+  it("pointer cursor + no button/link role + not reachable by Tab", () => {
+    const r = fakeButtonsByCursor([
+      c("#fake", "div", ["clickable", "text"]),
+      c("#link", "a", ["clickable", "tabbable"]),
+      c("#btn", "button", ["clickable", "tabbable"]),
+      c("#para", "p", ["text"]),
+    ]);
+    expect(r).toEqual(["#fake"]);
+  });
+
+  it("does not count elements that already have a button or link role", () => {
+    expect(fakeButtonsByCursor([c("#r", "div", ["clickable"], "button"), c("#l", "span", ["clickable"], "link")])).toEqual([]);
+  });
+
+  it("does not count native controls that are only unreachable because they are disabled", () => {
+    expect(fakeButtonsByCursor([c("#d", "button", ["clickable"]), c("#i", "input", ["clickable", "input"])])).toEqual([]);
+  });
+
+  it("counts an anchor without href (it has no link role)", () => {
+    expect(fakeButtonsByCursor([c("#a", "a", ["clickable", "text"])])).toEqual(["#a"]);
   });
 });
