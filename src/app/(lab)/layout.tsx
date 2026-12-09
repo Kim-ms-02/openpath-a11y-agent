@@ -48,8 +48,9 @@ export default function LabRootLayout({ children }: { children: ReactNode }) {
                 <circle cx="9" cy="19" r="1.6" fill="currentColor" />
                 <circle cx="17" cy="19" r="1.6" fill="currentColor" />
               </svg>
+              {/* Visible text "N개" is contained in the accessible name (axe label-content-name-mismatch). */}
               <span className="lab-cart-count" aria-hidden="true">
-                {cartCount}
+                {cartCount}개
               </span>
             </a>
           </nav>
