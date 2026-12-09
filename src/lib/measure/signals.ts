@@ -11,6 +11,8 @@ export type Sweep = {
   dialogOpen: boolean;
   presses: number;
   wrapped: boolean;
+  /** Element focused when the sweep began (a popup's first element); null for a page sweep. */
+  startSelector?: string | null;
   steps: SweepStep[];
 };
 
@@ -37,11 +39,15 @@ function sameRow(a: Rect, b: Rect): boolean {
 
 export function orderJumps(sweep: Sweep): { count: number; signal: boolean; jumps: Jump[] } {
   const jumps: Jump[] = [];
-  const first = sweep.steps[0]?.selector;
+  const first = sweep.startSelector ?? sweep.steps[0]?.selector;
+  const seen = new Set<string>([sweep.steps[0]?.selector ?? ""]);
   for (let i = 1; i < sweep.steps.length; i++) {
     const a = sweep.steps[i - 1];
     const b = sweep.steps[i];
-    if (b.selector === first) continue; // wrap from the last element back to the first
+    const revisit = seen.has(b.selector);
+    seen.add(b.selector);
+    // Wrap from the last element back to the first, or a later lap (popup sweeps keep pressing).
+    if (b.selector === first || revisit) continue;
     if (a.inDialog !== b.inDialog) continue; // entering or leaving a popup
     if (sameRow(a.rect, b.rect)) {
       const ax = a.rect.x + a.rect.width / 2;
