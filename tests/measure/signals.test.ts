@@ -83,6 +83,14 @@ describe("orderJumps (이동 순서 튐)", () => {
   it("does not count the wrap from the last element back to the first", () => {
     expect(orderJumps(load("wrap-to-first")).count).toBe(0);
   });
+
+  it("does not count laps inside a popup that started on its first element", () => {
+    const take = { selector: "#take", rect: { x: 500, y: 434, width: 100, height: 44 }, inDialog: true };
+    const close = { selector: "#close", rect: { x: 610, y: 434, width: 80, height: 44 }, inDialog: true };
+    const steps = Array.from({ length: 20 }, (_, i) => (i % 2 === 0 ? close : take));
+    const sweep = { url: "http://x/", dialogOpen: true, presses: 20, wrapped: false, startSelector: "#take", steps };
+    expect(orderJumps(sweep).count).toBe(0);
+  });
 });
 
 describe("unreachable (도달 못 함)", () => {
