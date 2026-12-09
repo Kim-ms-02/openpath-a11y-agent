@@ -1,6 +1,7 @@
 // Playwright basics for the runner: keyboard input, focus reading, style reading, screenshots.
 // Deliberately no click / mouse / coordinate API (CLAUDE.md design principle 3).
 import { chromium, type Browser, type CDPSession, type Page } from "playwright";
+import type { StyleSnapshot } from "../src/lib/measure/signals.ts";
 import { toPlaywrightKey } from "./keys.ts";
 
 export const VIEWPORT = { width: 1280, height: 800 };
@@ -143,18 +144,7 @@ export async function readFocus(page: Page): Promise<FocusInfo> {
   };
 }
 
-export type StyleSnapshot = {
-  outlineStyle: string;
-  outlineWidth: string;
-  outlineColor: string;
-  outlineOffset: string;
-  boxShadow: string;
-  backgroundColor: string;
-  borderColor: string;
-  borderWidth: string;
-  color: string;
-  textDecorationLine: string;
-};
+export type { StyleSnapshot };
 
 /** Computed style of the focused element (input for the focus-visible signal), or null. */
 export async function focusStyle(page: Page): Promise<StyleSnapshot | null> {
