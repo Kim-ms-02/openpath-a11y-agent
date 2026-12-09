@@ -88,6 +88,19 @@ describe("computeSignals", () => {
     ]);
   });
 
+  it("uses the screenshot ratio when no style changed", () => {
+    let s = startSweep("http://x/", false);
+    for (const o of [at("#a", 0), at("#b", 30), at("#a", 0)]) s = recordPress(s, o);
+    const r = computeSignals({
+      sweep: s.sweep,
+      candidates: [],
+      unfocusedStyles: { "#a": plain, "#b": plain },
+      focusedStyles: { "#a": plain, "#b": plain },
+      pixelDiffRatios: { "#a": 0, "#b": 0.5 },
+    });
+    expect(r.focusVisible.map((f) => f.result)).toEqual(["not_visible", "visible"]);
+  });
+
   it("checks reachability only inside the popup when the sweep ran in a popup", () => {
     let s = startSweep("http://x/", true);
     for (let i = 0; i < 20; i++) s = recordPress(s, at("#dlg > #take", 300, true));

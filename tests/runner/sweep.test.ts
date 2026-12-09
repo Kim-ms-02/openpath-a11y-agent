@@ -47,7 +47,9 @@ describe("runSweep (page)", () => {
     expect(r.signals.unreachable).toEqual(["#fake"]);
     expect(r.signals.trapSuspected).toBe(false);
     expect(r.signals.focusVisible.find((f) => f.selector === "#one")?.result).toBe("visible");
-    expect(r.signals.focusVisible.find((f) => f.selector === "#quiet")?.result).toBe("needs_screenshot");
+    // No style change on focus: the sweep compares screenshots and finds nothing changed.
+    expect(r.signals.focusVisible.find((f) => f.selector === "#quiet")?.result).toBe("not_visible");
+    expect(r.pixelDiffRatios["#quiet"]).toBe(0);
     expect((await readFocus(page)).inPage).toBe(false);
   }, 60_000);
 
